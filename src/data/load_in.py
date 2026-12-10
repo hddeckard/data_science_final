@@ -1,11 +1,9 @@
 import pandas as pd
 
 
-def load_dataset(file_path: str) -> pd.DataFrame:
+def load_dataset():
     """Load the customer churn dataset."""
-    return pd.read_csv(file_path)
-
-
-if __name__ == "__main__":
-    df = load_dataset("data/clean_train.csv")
-    print(df.head())
+    train = read_csv('data/raw/train.csv')
+    test = read_csv('data/raw/test.csv')
+    
+    return train, test
