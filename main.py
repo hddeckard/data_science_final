@@ -4,69 +4,32 @@ from src.visualization.eda import plot_eda
 from src.models.decisiontree_model import split_data, plot_roc_curve
 from src.models.knn_model import train_knn_model
 from src.models.not_good_model import train_dumb_model
-from src.visualization.performing import (
-    plot_confusion_matrices,
-    plot_performance_comparison,
-)
-from sklearn.metrics import confusion_matrix
 import matplotlib.pyplot as plt
-import seaborn as sns
 
 
-def main() -> None:
-    print("---Loading data...")
-    raw_df = load_dataset("data/raw/train.csv")
+
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn import metrics
+
+from sklearn.tree import DecisionTreeClassifier, plot_tree
+import matplotlib.pyplot as plt
+import numpy as np
+
+from sklearn.compose import ColumnTransformer
+from sklearn.preprocessing import OneHotEncoder, StandardScaler
+from sklearn.pipeline import Pipeline
+
+
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.impute import SimpleImputer
+from sklearn.metrics import classification_report, confusion_matrix
+from sklearn.model_selection import GridSearchCV
+
+def main():
+    train, test = load_in()
     
-    # Print shape of the raw dataset
-    print(f"Raw dataset shape: {raw_df.shape}")
+    X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.1, random_state=123)
+    print("Training:", X_train.shape)
+    print("Testing:", X_test.shape)
 
-    print("---Cleaning data...")
-    clean_df = clean_dataset(raw_df)
-
-    print(f"Cleaned dataset shape: {clean_df.shape}")
-
-    print("---Creating EDA visuals...")
-    plot_eda(clean_df)
-
-    print("---Splitting data...")
-    X_train, X_val, X_test, y_train, y_val, y_test = split_data(clean_df)
-
-    print("---Training models...")
-    knn_model = train_knn_model(X_train, y_train)
-    dumb_model = train_dumb_model(X_train, y_train)
-
-    print("---Evaluating on validation set...")
-    y_val_pred_knn = knn_model.predict(X_val)
-    y_val_pred_dumb = dumb_model.predict(X_val)
-
-    val_prob_knn = knn_model.predict_proba(X_val)[:, 1]
-    val_prob_dumb = dumb_model.predict_proba(X_val)[:, 1]
-
-    plot_confusion_matrices(y_val, y_val_pred_dumb, y_val_pred_knn)
-    plot_performance_comparison(y_val, y_val_pred_dumb, y_val_pred_knn)
-
-    auc_dumb = plot_roc_curve(y_val, val_prob_dumb, "Never Fraud")
-    auc_knn = plot_roc_curve(y_val, val_prob_knn, "3-NN")
-
-    best_model = knn_model if auc_knn >= auc_dumb else dumb_model
-    best_label = "3-NN" if best_model is knn_model else "Never Fraud"
-
-    print(f"---Testing best model ({best_label})...")
-    y_test_pred = best_model.predict(X_test)
-    test_prob = best_model.predict_proba(X_test)[:, 1]
-    plot_roc_curve(y_test, test_prob, f"Test {best_label}")
-
-    cm = confusion_matrix(y_test, y_test_pred)
-    plt.figure()
-    sns.heatmap(cm, annot=True, fmt="d", cmap="Blues")
-    plt.title("Best Model Confusion Matrix")
-    plt.xlabel("Predicted")
-    plt.ylabel("Actual")
-    plt.tight_layout()
-    plt.show()
-
-    print("Done.")
-
-
-if __name__ == "__main__":
-    main()
