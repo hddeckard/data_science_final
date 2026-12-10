@@ -1,6 +1,6 @@
 import os
 import pandas as pd
-from .load_data import load_dataset
+from .load_in import load_dataset
 
 
 def clean_dataset(df: pd.DataFrame) -> pd.DataFrame:
@@ -10,12 +10,12 @@ def clean_dataset(df: pd.DataFrame) -> pd.DataFrame:
 
 if __name__ == "__main__":
     # Load the raw dataset
-    raw = load_dataset("data/raw/card_transdata.csv")
+    raw = load_dataset("data/raw/train.csv")
     # Clean the dataset
     cleaned = clean_dataset(raw)
     # Ensure the processed directory exists
-    os.makedirs("data/processed", exist_ok=True)
+    os.makedirs("data/clean", exist_ok=True)
     # Save the cleaned data
-    processed_path = "data/processed/card_transdata_clean.csv"
+    processed_path = "data/clean/clean_train.csv"
     cleaned.to_csv(processed_path, index=False)
     print(f"Cleaned data saved to {processed_path}")
