@@ -23,33 +23,8 @@ def preprocessing():
     X = train.drop(columns=['Churn', 'CustomerID', 'Last Due Date', 'Last Payment Date', 'Payment Delay', 'Customer Status'])
     y = train['Churn']
 
-    
-    numbers = ['Age', 'Usage Frequency', 'Support Calls', 'Last Interaction', 'Total Spend']
-    obs = ['Gender', 'Contract Length', 'Subscription Type']
-
-    num_transform = Pipeline(steps=[('imputer', SimpleImputer(strategy='median')), 
-                                ('scaler', StandardScaler())])
-
-    obs_transform = Pipeline(steps=[('imputer', SimpleImputer(strategy='most_frequent')),
-                                ('encoder', OneHotEncoder(handle_unknown='ignore'))])
-
-    preprocessor = ColumnTransformer(
-        transformers = [
-            ("num", num_transform, numbers),
-            ("cat", obs_transform, obs)
-    ]
-)
+    return X, y     
 
 
 
-if __name__ == "__main__":
-    # Load the raw dataset
-    raw = load_dataset("data/raw/train.csv")
-    # Clean the dataset
-    cleaned = clean_dataset(raw)
-    # Ensure the processed directory exists
-    os.makedirs("data/clean", exist_ok=True)
-    # Save the cleaned data
-    processed_path = "data/clean/clean_train.csv"
-    cleaned.to_csv(processed_path, index=False)
-    print(f"Cleaned data saved to {processed_path}")
+
