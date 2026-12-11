@@ -5,6 +5,7 @@ from sklearn.impute import SimpleImputer
 
 # Transforming my data so I can create my models without errors
 def build_features():
+    # breaking out variables between ints and objects
     numbers = ['Age', 'Usage Frequency', 'Support Calls', 'Last Interaction', 'Total Spend']
     obs = ['Gender', 'Contract Length', 'Subscription Type']
 
