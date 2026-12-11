@@ -1,4 +1,8 @@
-"""Feature engineering placeholder module."""
+from sklearn.compose import ColumnTransformer
+from sklearn.preprocessing import OneHotEncoder, StandardScaler
+from sklearn.pipeline import Pipeline
+from sklearn.impute import SimpleImputer
+
 
 def build_features():
     numbers = ['Age', 'Usage Frequency', 'Support Calls', 'Last Interaction', 'Total Spend']
