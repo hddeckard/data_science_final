@@ -36,3 +36,8 @@ def main():
     print("Testing:", X_test.shape)
 
     model = make_tree(X_train, y_train, preprocessor)
+
+    auc = evaluate_model(model, X_test, y_test)
+
+if __name__ == "__main__":
+    main()
