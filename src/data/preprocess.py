@@ -1,7 +1,7 @@
 import os
 import pandas as pd
 from .load_in import load_dataset
-
+import numpy as np
 
 def preprocessing(train, test):
     train['Last Interaction'] = train["Last Interaction"].fillna(0)
