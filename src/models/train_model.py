@@ -1,3 +1,6 @@
+from sklearn.pipeline import Pipeline
+from sklearn.tree import DecisionTreeClassifier
+
 # Creating the Decision Tree
 depth_limit = 9
 
