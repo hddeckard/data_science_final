@@ -28,6 +28,8 @@ from sklearn.model_selection import GridSearchCV
 
 def main():
     train, test = load_in()
+
+    X, y = preprocessing(train, test)
     
     X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.1, random_state=123)
     print("Training:", X_train.shape)
