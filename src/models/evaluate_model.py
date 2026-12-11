@@ -5,7 +5,7 @@ def evaluate(model, X_test, y_test):
 
   auc = roc_auc_score(y_test, val_predictions)
 
-  return val_predictions, auc
+  return auc, val_predictions
 
 
   
