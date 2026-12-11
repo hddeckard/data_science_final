@@ -3,7 +3,7 @@ import pandas as pd
 from .load_in import load_dataset
 
 
-def preprocessing():
+def preprocessing(train, test):
     train['Last Interaction'] = train["Last Interaction"].fillna(0)
     train['Support Calls'] = train['Support Calls'].replace(
     ['NaN', 'none', 'nan', ''], np.nan
