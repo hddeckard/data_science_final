@@ -11,7 +11,8 @@ from sklearn.impute import SimpleImputer
 from sklearn.metrics import classification_report, confusion_matrix
 from src.data.preprocess import preprocessing
 from src.features.create_features import build_features
-
+from src.models.train_model import make_tree
+from src.models.evaluate_model import evaluate
 
 
 
@@ -28,7 +29,7 @@ def main():
 
     model = make_tree(X_train, y_train, preprocessor)
 
-    auc = evaluate_model(model, X_test, y_test)
+    auc = evaluate(model, X_test, y_test)
 
 if __name__ == "__main__":
     main()
