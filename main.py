@@ -29,7 +29,7 @@ def main():
 
     model = make_tree(X_train, y_train, preprocessor)
 
-    auc = evaluate(model, X_test, y_test)
+    auc, val_predictions = evaluate(model, X_test, y_test)
 
     print("AUC: ", auc)
 
