@@ -31,5 +31,7 @@ def main():
 
     auc = evaluate(model, X_test, y_test)
 
+    print("AUC: ", auc)
+
 if __name__ == "__main__":
     main()
