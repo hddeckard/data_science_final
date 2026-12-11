@@ -30,8 +30,11 @@ def main():
     train, test = load_in()
 
     X, y = preprocessing(train, test)
+
+    preprocessor = preprocessor()
     
     X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.1, random_state=123)
     print("Training:", X_train.shape)
     print("Testing:", X_test.shape)
 
+    model = 
