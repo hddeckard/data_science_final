@@ -1,7 +1,23 @@
 """Feature engineering placeholder module."""
 
-# Future feature engineering functions will be added here.
+def build_features():
+    numbers = ['Age', 'Usage Frequency', 'Support Calls', 'Last Interaction', 'Total Spend']
+    obs = ['Gender', 'Contract Length', 'Subscription Type']
 
-if __name__ == "__main__":
-    # This file is intentionally left as a template for future work.
-    pass
+    num_transform = Pipeline(steps=[('imputer', SimpleImputer(strategy='median')), 
+                                ('scaler', StandardScaler())])
+
+    obs_transform = Pipeline(steps=[('imputer', SimpleImputer(strategy='most_frequent')),
+                                ('encoder', OneHotEncoder(handle_unknown='ignore'))])
+
+    preprocessor = ColumnTransformer(
+        transformers = [
+            ("num", num_transform, numbers),
+            ("cat", obs_transform, obs)
+        ]
+    )
+    return preprocessor
+
+
+    
+
