@@ -21,10 +21,8 @@ from sklearn.preprocessing import OneHotEncoder, StandardScaler
 from sklearn.pipeline import Pipeline
 
 
-from sklearn.neighbors import KNeighborsClassifier
 from sklearn.impute import SimpleImputer
 from sklearn.metrics import classification_report, confusion_matrix
-from sklearn.model_selection import GridSearchCV
 
 def main():
     train, test = load_in()
@@ -37,4 +35,4 @@ def main():
     print("Training:", X_train.shape)
     print("Testing:", X_test.shape)
 
-    model = 
+    model = make_tree(X_train, y_train, preprocessor)
