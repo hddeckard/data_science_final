@@ -24,5 +24,4 @@ This project was used to combine the topics we have learned throughout the entir
     │   ├── evaluate_model.py
     │   └── train_model.py
     └── visualization/ # all visualization files
-        ├── eda.py
-        └── performing.py
+        └── eda.py
