@@ -3,6 +3,7 @@ import pandas as pd
 from .load_in import load_dataset
 import numpy as np
 
+# Filling in missing data to make the dataframes usable and creating X and y
 def preprocessing(train, test):
     train['Last Interaction'] = train["Last Interaction"].fillna(0)
     train['Support Calls'] = train['Support Calls'].replace(
