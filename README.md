@@ -25,3 +25,10 @@ This project was used to combine the topics we have learned throughout the entir
     │   └── train_model.py
     └── visualization/ # all visualization files
         └── eda.py
+
+# Running the example
+Install the dependencies and run the pipeline. You should use the versions of the dependencies as specified by the requirements file:
+
+conda create -n churn_pred --file requirements.txt
+conda activate churn_pred
+python main.py
