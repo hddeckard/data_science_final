@@ -10,7 +10,7 @@ from sklearn.pipeline import Pipeline
 from sklearn.impute import SimpleImputer
 from sklearn.metrics import classification_report, confusion_matrix
 from src.data.preprocess import preprocessing
-
+from src.features.create_features import build_features
 
 
 def main():
@@ -18,7 +18,7 @@ def main():
 
     X, y = preprocessing(train, test)
 
-    preprocessor = preprocessor()
+    preprocessor = build_features()
     
     X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.1, random_state=123)
     print("Training:", X_train.shape)
